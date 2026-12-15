@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Dokumen - SKM Manise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #EAEAEA; padding-bottom: 110px; }
+    .header { background: #0A2E62; color: white; padding: 20px 22px 24px; }
+    .header h1 { font-size: 32px; font-weight: 900; line-height: 1.1; }
+    .header p { color: #B8C9E8; font-size: 16px; margin-top: 8px; }
+    .card { background: white; margin: 16px; border-radius: 18px; padding: 22px; }
+    .row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .row label { width: 95px; color: #0A2E62; font-weight: bold; font-size: 19px; }
+    .row input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 12px; font-size: 17px; color: #444; background: white; }
+    .status { flex: 1; border: 1px solid #ddd; border-radius: 12px; padding: 8px 12px; }
+    .badge { background: #0AA344; color: white; padding: 6px 14px; border-radius: 20px; font-size: 15px; font-weight: bold; }
+    .drop { border: 2px dashed #7AA0D6; background: #DCE8FF; border-radius: 14px; text-align: center; padding: 24px 12px; cursor: pointer; }
+    .drop .icon { font-size: 42px; color: #0A2E62; }
+    .drop b { display: block; color: #0A2E62; font-size: 19px; margin-top: 6px; }
+    .drop span { color: #555; font-size: 15px; }
+    .btn-hp { display: block; background: #0A63C8; color: white; text-align: center; padding: 14px; border-radius: 10px; font-size: 19px; font-weight: bold; margin-top: 14px; text-decoration: none; }
+    .file-box { border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin-top: 14px; }
+    .file-name { display: flex; gap: 10px; align-items: center; font-size: 18px; font-weight: bold; color: #0A2E62; }
+    .pdf { background: #F75B4A; color: white; font-size: 12px; padding: 5px 6px; border-radius: 5px; font-weight: bold; }
+    .bar { height: 8px; background: #EAEAEA; border-radius: 10px; margin: 12px 0 8px; overflow: hidden; }
+    .bar div { height: 100%; width: 100%; background: #0AA344; }
+    .success { color: #0A7A32; font-weight: bold; font-size: 16px; }
+    .catatan-label { color: #0A2E62; font-weight: bold; font-size: 19px; margin: 18px 0 8px; display: block; }
+    .catatan { width: 100%; padding: 13px 16px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    .btn-batal { flex: 1; background: white; border: 1.5px solid #999; border-radius: 10px; padding: 13px; font-size: 16px; color: #555; }
+    .btn-simpan { flex: 1.4; background: #0AA344; color: white; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: bold; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 12px 0 18px; border-top-left-radius: 22px; border-top-right-radius: 22px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+    .nav a { text-align: center; text-decoration: none; color: #777; font-size: 13px; }
+    .nav a.active { color: #0A2E62; font-weight: bold; }
+    .nav span { display: block; font-size: 22px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Upload Dokumen - Briefing Pagi</h1>
+    <p>Desember 2026 | Mingguan | PIC Subbagian Umum</p>
+  </div>
+
+  <div class="card">
+    <div class="row"><label>Kegiatan</label><input value="Briefing Pagi"></div>
+    <div class="row"><label>Periode</label><input value="Desember 2026"></div>
+    <div class="row"><label>Kategori</label><input value="Penguatan Kerohanian"></div>
+    <div class="row"><label>Status</label><div class="status"><span class="badge">✓ Sudah</span></div></div>
+
+    <label class="drop">
+      <div class="icon">⬆</div>
+      <b>Seret file ke sini atau Klik untuk pilih file</b>
+      <span>PDF, Foto, Word, Excel - Maks 10MB</span>
+      <input type="file" hidden>
+    </label>
+
+    <a class="btn-hp" href="#">⊞ Pilih File dari HP</a>
+
+    <div class="file-box">
+      <div class="file-name"><span class="pdf">pdf</span> Notula_Briefing_Des.pdf - 1.2 MB</div>
+      <div class="bar"><div></div></div>
+      <div class="success">✓ Berhasil di-upload ke MS Teams</div>
+    </div>
+
+    <label class="catatan-label">Catatan</label>
+    <input class="catatan" placeholder="Tambahkan catatan singkat...">
+
+    <div class="actions">
+      <button class="btn-batal">Batal</button>
+      <button class="btn-simpan" onclick="alert('Tersimpan ke MS Teams!')">✓ Simpan & Kirim ke Teams</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="/"><span>⌂</span>Beranda</a>
+    <a href="/upload.html" class="active"><span>⬆</span>Upload</a>
+    <a href="#"><span>▤</span>Dokumen</a>
+    <a href="/profil.html"><span>👤</span>Profil</a>
+  </div>
+
+</body>
+</html>

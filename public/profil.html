@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profil - SKM Manise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #EAEAEA; padding-bottom: 100px; }
+    .header { background: #0A2E62; color: white; text-align: center; font-size: 42px; font-weight: 900; padding: 22px 0 45px; }
+    .card { background: white; margin: -30px 16px 0; border-radius: 20px; padding: 0 20px 20px; text-align: center; }
+    .avatar { width: 100px; height: 100px; background: #0A5AB5; color: white; font-size: 44px; font-weight: 900; border-radius: 50%; border: 5px solid white; display: flex; align-items: center; justify-content: center; margin: -50px auto 10px; }
+    .card h2 { color: #0A2E62; font-size: 30px; }
+    .card p { color: #555; margin-top: 6px; font-size: 15px; }
+    .btn-outline { display: block; border: 2px solid #0A2E62; color: #0A2E62; border-radius: 10px; padding: 11px; margin-top: 16px; font-weight: bold; font-size: 16px; text-decoration: none; }
+    .stats { display: flex; gap: 10px; margin: 16px 16px 0; }
+    .stat { background: white; flex: 1; border-radius: 14px; padding: 14px 5px; text-align: center; font-size: 13px; color: #333; }
+    .stat b { display: block; font-size: 28px; color: #0A2E62; }
+    .box { background: white; margin: 16px 16px 0; border-radius: 18px; padding: 20px; }
+    .box h3 { color: #0A2E62; font-size: 24px; margin-bottom: 14px; }
+    .item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; color: #333; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-size: 17px; color: #0A2E62; }
+    .switch { width: 55px; height: 30px; background: #4CAF50; border-radius: 20px; position: relative; cursor: pointer; }
+    .switch::after { content: ""; width: 26px; height: 26px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px; }
+    .switch.off { background: #B0B0B0; }
+    .switch.off::after { left: 2px; right: auto; }
+    .btn-teams { display: block; border: 2px solid #0A2E62; color: #0A2E62; border-radius: 10px; padding: 11px; font-weight: bold; font-size: 16px; text-align: center; text-decoration: none; margin-top: 14px; }
+    .btn-keluar { display: block; border: 2px solid #C0392B; color: #C0392B; border-radius: 10px; padding: 11px; font-weight: bold; font-size: 16px; text-align: center; text-decoration: none; margin-top: 10px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 12px 0 18px; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .nav a { text-align: center; text-decoration: none; color: #777; font-size: 13px; }
+    .nav a.active { color: #0A2E62; font-weight: bold; }
+    .nav span { display: block; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="header">Profil</div>
+  <div class="card">
+    <div class="avatar" id="avatar">SA</div>
+    <h2 id="namaProfil">Sari Ambon</h2>
+    <p>Pelaksana - Seksi MSKI | KPPN Ambon</p>
+    <p id="emailProfil">sari@kemenkeu.go.id</p>
+    <a class="btn-outline" href="#" id="btnEdit">✎ Edit Profil</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>⬆ 12</b>File Di-upload</div>
+    <div class="stat"><b>✓ 10</b>Kegiatan Selesai</div>
+    <div class="stat"><b style="color:#C0392B">● 2</b>Masih Belum</div>
+  </div>
+  <div class="box">
+    <h3>Aktivitas Terakhir</h3>
+    <div class="item">🕒 Meng-upload Notula.pdf - 2 jam lalu</div>
+    <div class="item">✓ Mengubah status Weekly Meeting jadi Sudah - Kemarin</div>
+    <div class="item">🖼️ Meng-upload Foto.jpg - 3 hari lalu</div>
+  </div>
+  <div class="box">
+    <h3>Pengaturan</h3>
+    <div class="row">🔔 Notifikasi <div class="switch" id="notifSwitch"></div></div>
+    <div class="row">🌙 Mode Gelap <div class="switch off" id="darkSwitch"></div></div>
+    <a class="btn-teams" href="#" id="btnGantiAkun">Ⓣ Ganti Akun MS Teams</a>
+    <a class="btn-keluar" href="#" id="btnKeluar">⊞ Keluar</a>
+  </div>
+  <div class="nav">
+    <a href="/beranda.html"><span>⌂</span>Beranda</a>
+    <a href="/upload.html"><span>⬆</span>Upload</a>
+    <a href="#"><span>▤</span>Dokumen</a>
+    <a href="/profil.html" class="active"><span>👤</span>Profil</a>
+  </div>
+
+<script>
+  const nama = localStorage.getItem('nama');
+  const email = localStorage.getItem('email');
+  if (nama) {
+    document.getElementById('namaProfil').textContent = nama;
+    const inisial = nama.split(' ').map(k => k[0]).join('').substring(0,2).toUpperCase();
+    document.getElementById('avatar').textContent = inisial;
+  }
+  if (email) document.getElementById('emailProfil').textContent = email;
+
+  document.getElementById('btnEdit').onclick = function(e) {
+    e.preventDefault();
+    const baru = prompt('Masukkan nama baru:', localStorage.getItem('nama') || '');
+    if (baru) { localStorage.setItem('nama', baru); location.reload(); }
+  };
+
+  document.getElementById('notifSwitch').onclick = function() {
+    this.classList.toggle('off');
+    alert(this.classList.contains('off') ? 'Notifikasi dimatikan' : 'Notifikasi dihidupkan');
+  };
+
+  document.getElementById('darkSwitch').onclick = function() {
+    this.classList.toggle('off');
+    const gelap = !this.classList.contains('off');
+    document.body.style.background = gelap ? '#222' : '#EAEAEA';
+    alert(gelap ? 'Mode Gelap Aktif' : 'Mode Gelap Mati');
+  };
+
+  document.getElementById('btnGantiAkun').onclick = function(e) {
+    e.preventDefault();
+    if (confirm('Ganti akun MS Teams?')) { localStorage.clear(); window.location.href = '/'; }
+  };
+
+  document.getElementById('btnKeluar').onclick = function(e) {
+    e.preventDefault();
+    if (confirm('Yakin mau keluar?')) { localStorage.clear(); window.location.href = '/'; }
+  };
+</script>
+</body>
+</html>

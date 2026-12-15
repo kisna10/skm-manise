@@ -2,16 +2,54 @@
 <html>
 <head>
   <title>SKM Manise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: Arial; text-align: center; background: #f0f8ff; padding-top: 80px; }
-    h1 { color: #0077cc; font-size: 48px; }
-    p { color: #333; font-size: 20px; }
-    button { background: #0077cc; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 10px; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #0A2E62; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; color: white; }
+
+    .logo { width: 140px; height: 140px; background: #FFF8E1; border-radius: 50%; border: 4px solid #F5C518; display: flex; align-items: center; justify-content: center; font-size: 70px; margin-bottom: 20px; }
+    h1 { font-size: 52px; font-weight: 900; letter-spacing: -1px; }
+    .subtitle { color: #B8C9E8; font-size: 19px; margin-top: 8px; text-align: center; line-height: 1.4; }
+
+    .card { background: white; color: #111; width: 100%; max-width: 420px; border-radius: 22px; padding: 30px 28px; margin-top: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .card h2 { color: #0A2E62; font-size: 34px; margin-bottom: 20px; }
+    label { font-size: 17px; font-weight: bold; color: #333; display: block; margin-bottom: 8px; margin-top: 18px; }
+    input { width: 100%; padding: 15px; font-size: 17px; background: #F1F1F1; border: 1px solid #ddd; border-radius: 12px; outline: none; }
+    input:focus { border-color: #0A2E62; background: white; }
+    .btn { display: block; width: 100%; background: #0AA344; color: white; border: none; padding: 17px; font-size: 19px; font-weight: bold; border-radius: 12px; margin-top: 24px; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn:hover { background: #088A38; }
   </style>
 </head>
 <body>
+
+  <div class="logo">✅</div>
   <h1>SKM Manise</h1>
-  <p>Survei Kepuasan Masyarakat - Kota Manise</p>
-  <button onclick="alert('Terima kasih sudah klik!')">Isi Survei</button>
+  <p class="subtitle">Monitoring SKM, Ambon Manise<br>KPPN Ambon | Seksi MSKI</p>
+
+  <div class="card">
+    <h2>Masuk</h2>
+    <form id="loginForm">
+  <label>Nama Lengkap</label>
+  <input id="nama" type="text" required>
+  <label>Email Kemenkeu</label>
+  <input id="email" type="email" required>
+  <button class="btn" type="submit">Masuk ke SKM Manise →</button>
+</form>
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nama = document.getElementById('nama').value;
+    const email = document.getElementById('email').value;
+
+    // Simpan ke HP / browser
+    localStorage.setItem('nama', nama);
+    localStorage.setItem('email', email);
+
+    alert('Selamat datang, ' + nama + '!');
+    window.location.href = '/profil.html';
+  });
+</script>
+  </div>
+
 </body>
 </html>
