@@ -1,0 +1,24 @@
+{
+  "name": "skm-manise",
+  "version": "1.0.0",
+  "description": "Sistem SKM Manise",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kisna10/skm-manise.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kisna10/skm-manise/issues"
+  },
+  "homepage": "https://github.com/kisna10/skm-manise#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
