@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumen - SKM Manise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#EAEAEA;padding-bottom:110px}
+    .header{background:#0A2E62;color:#fff;padding:20px 22px 22px}
+    .header h1{font-size:32px;font-weight:900;letter-spacing:-0.5px}
+    .header p{color:#B8C9E8;font-size:16px;margin-top:8px;font-weight:bold;letter-spacing:1px}
+    .tabs{display:flex;gap:10px;padding:14px;overflow-x:auto}
+    .tabs button{border:none;padding:11px 18px;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer;white-space:nowrap;background:#fff;color:#333}
+    .tabs button.active{background:#0A2E62;color:#fff}
+    .card{background:#fff;margin:0 14px 14px;border-radius:18px;padding:18px}
+    .search{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
+    .search:focus{border-color:#0A63C8}
+    .filters{display:flex;gap:10px}
+    .filters select{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+    .tanggal-wrap{flex:1;display:flex;gap:6px}
+    .tanggal-wrap input[type="date"]{flex:1;padding:10px 11px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none;min-width:0;color:#333}
+    .btn-reset-bulan{padding:11px 13px;border:1px solid #ddd;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;flex-shrink:0}
+    .hint-filter{font-size:12px;color:#888;margin-top:8px}
+    .hapus-semua{text-align:right;padding:0 14px 10px}
+    .hapus-semua button{background:#C0392B;color:#fff;border:none;padding:9px 13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px}
+    .item{background:#fff;margin:0 14px 14px;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+    .icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+    .icon.foto{background:#E8F5E9}
+    .icon.pdf{background:#FDECEA}
+    .icon.excel{background:#E8F5E9}
+    .icon.ppt{background:#FFF3E0}
+    .info{flex:1;min-width:0}
+    .info h3{font-size:18px;color:#111;word-break:break-word}
+    .info p{font-size:14px;color:#777;margin:4px 0}
+    .badge{display:inline-block;font-size:13px;font-weight:bold;padding:4px 10px;border-radius:20px;margin-top:6px}
+    .badge.foto{background:#E8F5E9;color:#2E7D32}
+    .badge.pdf{background:#FDECEA;color:#C62828}
+    .badge.excel{background:#E8F5E9;color:#2E7D32}
+    .badge.ppt{background:#FFF3E0;color:#EF6C00}
+    .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .actions button{border:none;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer}
+    .btn-lihat{background:#0A63C8;color:#fff}
+    .btn-download{background:#EAEAEA;color:#333}
+    .btn-hapus{background:#FDECEA;color:#C0392B}
+    .empty{text-align:center;padding:40px 20px;color:#888;background:#fff;margin:0 14px;border-radius:18px}
+    .empty span{font-size:40px;display:block;margin-bottom:10px}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0 18px;border-top-left-radius:22px;border-top-right-radius:22px;box-shadow:0 -2px 10px rgba(0,0,0,0.08)}
+    .nav a{text-align:center;text-decoration:none;color:#777;font-size:13px}
+    .nav a.active{color:#0A2E62;font-weight:bold}
+    .nav span{display:block;font-size:22px}
+  </style>
+</head>
+<body>
+  <div class="header"><h1>Dokumen</h1><p>KPPN AMBON</p></div>
+  <div class="tabs">
+    <button id="tab-semua" class="active" onclick="setTab('semua')">Semua (0)</button>
+    <button id="tab-foto" onclick="setTab('foto')">Foto (0)</button>
+    <button id="tab-pdf" onclick="setTab('pdf')">PDF (0)</button>
+    <button id="tab-excel" onclick="setTab('excel')">Excel (0)</button>
+    <button id="tab-ppt" onclick="setTab('ppt')">PPT (0)</button>
+  </div>
+  <div class="card">
+    <input class="search" id="cari" type="text" placeholder="Cari dokumen..." oninput="tampilkan()">
+    <div class="filters">
+      <select id="kegiatan" onchange="tampilkan()"><option value="semua">Semua Kegiatan</option></select>
+      <!-- FILTER TANGGAL: MODEL 16/12/2026 + IKON KALENDER -->
+      <div class="tanggal-wrap">
+        <input type="date" id="tanggalFilter" onchange="tampilkan()">
+        <button type="button" class="btn-reset-bulan" onclick="resetTanggal()" title="Tampilkan Semua Tanggal">✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="hapus-semua"><button onclick="hapusSemua()">🗑 Hapus Semua Dokumen Lama</button></div>
+  <div id="list"></div>
+  <div class="nav">
+    <a href="/beranda.html"><span>⌂</span>Beranda</a>
+    <a href="/upload.html"><span>⬆</span>Upload</a>
+    <a href="/dokumen.html" class="active"><span>▤</span>Dokumen</a>
+    <a href="/profil.html"><span>👤</span>Profil</a>
+  </div>
+<script>
+  var semuaDokumen = [];
+  try { semuaDokumen = JSON.parse(localStorage.getItem('dokumen') || '[]'); } catch(e) { semuaDokumen = []; }
+  var tabAktif = 'semua';
+  function isiDropdownKegiatan() {
+    var select = document.getElementById('kegiatan');
+    var sudahAda = ['semua'];
+    for (var i = 0; i < semuaDokumen.length; i++) {
+      var k = semuaDokumen[i].kegiatan || semuaDokumen[i].nama;
+      if (k && sudahAda.indexOf(k) === -1) {
+        sudahAda.push(k);
+        var opt = document.createElement('option');
+        opt.value = k; opt.textContent = k;
+        select.appendChild(opt);
+      }
+    }
+  }
+  function hitungTab() {
+    var c = {semua:0, foto:0, pdf:0, excel:0, ppt:0};
+    for (var i=0;i<semuaDokumen.length;i++) { c.semua++; if (c[semuaDokumen[i].type] !== undefined) c[semuaDokumen[i].type]++; }
+    document.getElementById('tab-semua').textContent = 'Semua (' + c.semua + ')';
+    document.getElementById('tab-foto').textContent = 'Foto (' + c.foto + ')';
+    document.getElementById('tab-pdf').textContent = 'PDF (' + c.pdf + ')';
+    document.getElementById('tab-excel').textContent = 'Excel (' + c.excel + ')';
+    document.getElementById('tab-ppt').textContent = 'PPT (' + c.ppt + ')';
+  }
+  function setTab(t) {
+    tabAktif = t;
+    var btns = document.querySelectorAll('.tabs button');
+    for (var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+    document.getElementById('tab-' + t).classList.add('active');
+    tampilkan();
+  }
+  function tampilkan() {
+    var listEl = document.getElementById('list');
+    var cari = document.getElementById('cari').value.toLowerCase();
+    var keg = document.getElementById('kegiatan').value;
+    var tglVal = document.getElementById('tanggalFilter').value; // Format: 2026-12-16
+    var blnFilter = tglVal ? tglVal.substring(0,7) : ''; // Ambil 2026-12 nya saja, jadi filter tetap per bulan
+    var hasil = [];
+    for (var i=0;i<semuaDokumen.length;i++) {
+      var d = semuaDokumen[i];
+      if (tabAktif !== 'semua' && d.type !== tabAktif) continue;
+      if (keg !== 'semua' && d.kegiatan !== keg && d.nama !== keg) continue;
+      if (blnFilter && d.bulan !== blnFilter) continue;
+      if (cari && (d.nama||'').toLowerCase().indexOf(cari) === -1 && (d.fileAsli||'').toLowerCase().indexOf(cari) === -1) continue;
+      hasil.push({d:d, idx:i});
+    }
+    if (hasil.length === 0) {
+      listEl.innerHTML = '<div class="empty"><span>📄</span><b>Belum ada dokumen</b><br>Upload dulu dari halaman Upload ya!</div>';
+      return;
+    }
+    var html = '';
+    for (var j=0;j<hasil.length;j++) {
+      var d = hasil[j].d; var idx = hasil[j].idx;
+      var emoji = '📄'; if (d.type==='foto') emoji='🖼️'; if (d.type==='pdf') emoji='📕'; if (d.type==='excel') emoji='📊'; if (d.type==='ppt') emoji='📽️';
+      html += '<div class="item"><div class="icon '+d.type+'">'+emoji+'</div><div class="info"><h3>'+d.nama+'</h3><p>'+(d.fileAsli||d.nama)+' • '+(d.ukuran||'')+'</p><p>'+(d.tanggal||'')+' • '+(d.uploader||'Saya')+' • '+(d.waktu||'')+'</p><span class="badge '+d.type+'">'+(d.kegiatan||d.nama)+'</span><div class="actions"><button class="btn-lihat" onclick="lihat('+idx+')">Lihat</button><button class="btn-download" onclick="unduh('+idx+')">Download</button><button class="btn-hapus" onclick="hapus('+idx+')">Hapus</button></div></div></div>';
+    }
+    listEl.innerHTML = html;
+  }
+  function resetTanggal() {
+    document.getElementById('tanggalFilter').value = '';
+    tampilkan();
+  }
+    function lihat(idx) {
+    var d = semuaDokumen[idx];
+    if (!d.data) { alert('File ini dari versi lama. Hapus dan upload ulang ya!'); return; }
+
+    // Word / Excel / PPT memang tidak bisa di-preview di browser, harus download
+    if (d.type === 'doc' || d.type === 'excel' || d.type === 'ppt') {
+      if (confirm('File ' + d.type.toUpperCase() + ' tidak bisa dipratinjau langsung di browser.\nMau di-download saja biar bisa dibuka di Word / Excel?')) {
+        unduh(idx);
+      }
+      return;
+    }
+
+    // Ubah Base64 jadi Blob, biar PDF & Foto bisa dibuka dengan benar
+    try {
+      var parts = d.data.split(',');
+      var mime = parts[0].match(/:(.*?);/)[1];
+      var bstr = atob(parts[1]);
+      var n = bstr.length;
+      var u8arr = new Uint8Array(n);
+      while (n--) { u8arr[n] = bstr.charCodeAt(n); }
+      var blob = new Blob([u8arr], {type: mime});
+      var url = URL.createObjectURL(blob);
+      var w = window.open(url, '_blank');
+      if (!w) { alert('Popup diblokir browser! Izinkan popup dulu ya, atau pakai tombol Download.'); }
+    } catch(e) {
+      // Kalau gagal, fallback ke cara lama
+      var w2 = window.open('', '_blank');
+      if (d.type === 'foto') w2.document.write('<img src="'+d.data+'" style="max-width:100%">');
+      else w2.document.write('<embed src="'+d.data+'" type="application/pdf" width="100%" height="100%">');
+    }
+  }
+  function unduh(idx) {
+    var d = semuaDokumen[idx];
+    if (!d.data) { alert('File ini dari versi lama. Hapus dan upload ulang ya!'); return; }
+    var a = document.createElement('a'); a.href = d.data; a.download = d.fileAsli || d.nama;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function hapus(idx) {
+    if (!confirm('Hapus dokumen ini?')) return;
+    semuaDokumen.splice(idx, 1);
+    localStorage.setItem('dokumen', JSON.stringify(semuaDokumen));
+    location.reload();
+  }
+  function hapusSemua() {
+    if (!confirm('Hapus semua dokumen lama? Nanti harus upload ulang ya.')) return;
+    localStorage.removeItem('dokumen');
+    location.reload();
+  }
+  isiDropdownKegiatan();
+  hitungTab();
+  tampilkan();
+</script>
+</body>
+</html>

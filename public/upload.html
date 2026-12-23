@@ -1,85 +1,218 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+  <meta charset="UTF-8">
   <title>Upload Dokumen - SKM Manise</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #EAEAEA; padding-bottom: 110px; }
-    .header { background: #0A2E62; color: white; padding: 20px 22px 24px; }
-    .header h1 { font-size: 32px; font-weight: 900; line-height: 1.1; }
-    .header p { color: #B8C9E8; font-size: 16px; margin-top: 8px; }
-    .card { background: white; margin: 16px; border-radius: 18px; padding: 22px; }
-    .row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .row label { width: 95px; color: #0A2E62; font-weight: bold; font-size: 19px; }
-    .row input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 12px; font-size: 17px; color: #444; background: white; }
-    .status { flex: 1; border: 1px solid #ddd; border-radius: 12px; padding: 8px 12px; }
-    .badge { background: #0AA344; color: white; padding: 6px 14px; border-radius: 20px; font-size: 15px; font-weight: bold; }
-    .drop { border: 2px dashed #7AA0D6; background: #DCE8FF; border-radius: 14px; text-align: center; padding: 24px 12px; cursor: pointer; }
-    .drop .icon { font-size: 42px; color: #0A2E62; }
-    .drop b { display: block; color: #0A2E62; font-size: 19px; margin-top: 6px; }
-    .drop span { color: #555; font-size: 15px; }
-    .btn-hp { display: block; background: #0A63C8; color: white; text-align: center; padding: 14px; border-radius: 10px; font-size: 19px; font-weight: bold; margin-top: 14px; text-decoration: none; }
-    .file-box { border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin-top: 14px; }
-    .file-name { display: flex; gap: 10px; align-items: center; font-size: 18px; font-weight: bold; color: #0A2E62; }
-    .pdf { background: #F75B4A; color: white; font-size: 12px; padding: 5px 6px; border-radius: 5px; font-weight: bold; }
-    .bar { height: 8px; background: #EAEAEA; border-radius: 10px; margin: 12px 0 8px; overflow: hidden; }
-    .bar div { height: 100%; width: 100%; background: #0AA344; }
-    .success { color: #0A7A32; font-weight: bold; font-size: 16px; }
-    .catatan-label { color: #0A2E62; font-weight: bold; font-size: 19px; margin: 18px 0 8px; display: block; }
-    .catatan { width: 100%; padding: 13px 16px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
-    .actions { display: flex; gap: 10px; margin-top: 16px; }
-    .btn-batal { flex: 1; background: white; border: 1.5px solid #999; border-radius: 10px; padding: 13px; font-size: 16px; color: #555; }
-    .btn-simpan { flex: 1.4; background: #0AA344; color: white; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: bold; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 12px 0 18px; border-top-left-radius: 22px; border-top-right-radius: 22px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
-    .nav a { text-align: center; text-decoration: none; color: #777; font-size: 13px; }
-    .nav a.active { color: #0A2E62; font-weight: bold; }
-    .nav span { display: block; font-size: 22px; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#EAEAEA;padding-bottom:120px}
+
+    /* ===== HEADER ATAS ===== */
+    .header{background:#0A2E62;color:#fff;padding:22px 22px 26px}
+    .header h1{font-size:32px;font-weight:900;letter-spacing:-0.5px}
+    .header p{color:#B8C9E8;font-size:16px;margin-top:8px;font-weight:bold;letter-spacing:1px}
+
+    /* ===== CARD UTAMA ===== */
+    .card{background:#fff;margin:16px;border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+
+    /* ===== FORM GROUP ===== */
+    .form-group{margin-bottom:18px}
+    .form-group label{color:#0A2E62;font-weight:bold;font-size:18px;display:block;margin-bottom:8px}
+    .form-group input[type="text"]{width:100%;padding:13px 16px;border:1.5px solid #ddd;border-radius:12px;font-size:17px;outline:none}
+    .form-group input[type="text"]:focus{border-color:#0A63C8}
+    .hint{font-size:13px;color:#888;margin-top:6px;line-height:1.4}
+
+    /* ===== TOMBOL PILIH FILE ===== */
+    .btn-pilih{background:#0A63C8;color:#fff;text-align:center;padding:14px;border-radius:10px;font-size:19px;font-weight:bold;cursor:pointer;display:block;width:100%}
+    .btn-pilih:active{background:#084E9E}
+
+    /* ===== KOTAK INFO FILE ===== */
+    .file-box{border:1.5px solid #ddd;border-radius:12px;padding:14px;margin-top:14px;background:#F9F9F9}
+    .file-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .file-name{font-size:18px;font-weight:bold;color:#0A2E62;word-break:break-all}
+    .file-detail{font-size:14px;color:#777;margin-top:4px}
+    .btn-x{background:#C0392B;color:#fff;border:none;padding:6px 11px;border-radius:6px;cursor:pointer;font-weight:bold;flex-shrink:0}
+
+    /* ===== PROGRESS BAR ===== */
+    .bar{height:9px;background:#EAEAEA;border-radius:10px;margin:14px 0 8px;overflow:hidden}
+    .bar div{height:100%;width:0%;background:#0AA344;transition:width .3s}
+    .success{color:#0A7A32;font-weight:bold;font-size:16px}
+    .error{color:#C0392B;font-weight:bold;font-size:15px;margin-top:6px}
+
+    /* ===== CATATAN ===== */
+    .catatan-label{color:#0A2E62;font-weight:bold;font-size:18px;margin:20px 0 8px;display:block}
+    .catatan{width:100%;padding:13px 16px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;min-height:80px;resize:vertical;outline:none;font-family:Arial,sans-serif}
+    .catatan:focus{border-color:#0A63C8}
+
+    /* ===== TOMBOL BAWAH ===== */
+    .actions{display:flex;gap:10px;margin-top:18px}
+    .btn-batal{flex:1;background:#fff;border:1.5px solid #999;border-radius:10px;padding:14px;font-size:16px;color:#555;cursor:pointer}
+    .btn-simpan{flex:1.4;background:#0AA344;color:#fff;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+    .btn-simpan:disabled{background:#999;cursor:not-allowed}
+
+    /* ===== NAVIGASI BAWAH ===== */
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0 18px;border-top-left-radius:22px;border-top-right-radius:22px;box-shadow:0 -2px 10px rgba(0,0,0,0.08)}
+    .nav a{text-align:center;text-decoration:none;color:#777;font-size:13px}
+    .nav a.active{color:#0A2E62;font-weight:bold}
+    .nav span{display:block;font-size:22px}
   </style>
 </head>
 <body>
 
+  <!-- ===== HEADER: SUDAH DIGANTI JADI KPPN AMBON ===== -->
   <div class="header">
-    <h1>Upload Dokumen - Briefing Pagi</h1>
-    <p>Desember 2026 | Mingguan | PIC Subbagian Umum</p>
+    <h1>Upload Dokumen</h1>
+    <p>KPPN AMBON</p>
   </div>
 
+  <!-- ===== FORM UPLOAD ===== -->
   <div class="card">
-    <div class="row"><label>Kegiatan</label><input value="Briefing Pagi"></div>
-    <div class="row"><label>Periode</label><input value="Desember 2026"></div>
-    <div class="row"><label>Kategori</label><input value="Penguatan Kerohanian"></div>
-    <div class="row"><label>Status</label><div class="status"><span class="badge">✓ Sudah</span></div></div>
 
-    <label class="drop">
-      <div class="icon">⬆</div>
-      <b>Seret file ke sini atau Klik untuk pilih file</b>
-      <span>PDF, Foto, Word, Excel - Maks 10MB</span>
-      <input type="file" hidden>
-    </label>
-
-    <a class="btn-hp" href="#">⊞ Pilih File dari HP</a>
-
-    <div class="file-box">
-      <div class="file-name"><span class="pdf">pdf</span> Notula_Briefing_Des.pdf - 1.2 MB</div>
-      <div class="bar"><div></div></div>
-      <div class="success">✓ Berhasil di-upload ke MS Teams</div>
+    <!-- 1. NAMA FILE: KOSONG TOTAL, DIISI SENDIRI -->
+    <!-- Ketikan di sini akan jadi Judul + Kegiatan di halaman Dokumen -->
+    <div class="form-group">
+      <label for="namaFile">Nama File</label>
+      <input id="namaFile" type="text" placeholder="" autocomplete="off">
     </div>
 
-    <label class="catatan-label">Catatan</label>
-    <input class="catatan" placeholder="Tambahkan catatan singkat...">
+    <!-- 2. PILIH FILE -->
+    <div class="form-group">
+      <label>Pilih File</label>
+      <input type="file" id="fileInput" style="display:none" onchange="fileDipilih()">
+      <label for="fileInput" class="btn-pilih">Pilih File</label>
+      <div class="hint">Format: Foto (JPG/PNG), PDF, Excel, PPT. Maksimal 4MB.</div>
+    </div>
 
+    <!-- 3. INFO FILE + PROGRESS -->
+    <div id="fileBox" class="file-box" style="display:none">
+      <div class="file-top">
+        <div>
+          <div class="file-name" id="fileName">-</div>
+          <div class="file-detail" id="fileDetail">-</div>
+        </div>
+        <button class="btn-x" type="button" onclick="batalFile()">X</button>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="success" id="uploadStatus"></div>
+      <div class="error" id="errorMsg"></div>
+    </div>
+
+    <!-- 4. CATATAN (BOLEH KOSONG) -->
+    <label class="catatan-label" for="catatan">Catatan</label>
+    <textarea class="catatan" id="catatan" placeholder="Tambahkan catatan singkat... (boleh dikosongkan)"></textarea>
+
+    <!-- 5. TOMBOL AKSI -->
     <div class="actions">
-      <button class="btn-batal">Batal</button>
-      <button class="btn-simpan" onclick="alert('Tersimpan ke MS Teams!')">✓ Simpan & Kirim ke Teams</button>
+      <button class="btn-batal" type="button" onclick="batalSemua()">Batal</button>
+      <button class="btn-simpan" id="btnUpload" type="button" onclick="uploadSekarang()">Upload</button>
     </div>
   </div>
 
+  <!-- ===== NAVIGASI ===== -->
   <div class="nav">
-    <a href="/"><span>⌂</span>Beranda</a>
+    <a href="/beranda.html"><span>⌂</span>Beranda</a>
     <a href="/upload.html" class="active"><span>⬆</span>Upload</a>
-    <a href="#"><span>▤</span>Dokumen</a>
+    <a href="/dokumen.html"><span>▤</span>Dokumen</a>
     <a href="/profil.html"><span>👤</span>Profil</a>
   </div>
 
+<script>
+  function fileDipilih() {
+    var f = document.getElementById('fileInput').files[0];
+    if (!f) return;
+    document.getElementById('fileName').textContent = f.name;
+    document.getElementById('fileDetail').textContent = 'Ukuran: ' + (f.size / 1024).toFixed(1) + ' KB  •  Tipe: ' + (f.type || 'Dokumen');
+    document.getElementById('fileBox').style.display = 'block';
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('uploadStatus').textContent = '';
+    document.getElementById('errorMsg').textContent = '';
+  }
+
+  function batalFile() {
+    document.getElementById('fileInput').value = '';
+    document.getElementById('fileBox').style.display = 'none';
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('uploadStatus').textContent = '';
+    document.getElementById('errorMsg').textContent = '';
+  }
+
+  function batalSemua() {
+    document.getElementById('namaFile').value = '';
+    document.getElementById('catatan').value = '';
+    batalFile();
+  }
+
+  function uploadSekarang() {
+    var file = document.getElementById('fileInput').files[0];
+    var errorEl = document.getElementById('errorMsg');
+    errorEl.textContent = '';
+
+    if (!file) { alert('Pilih file dulu ya!'); return; }
+
+    var namaFile = document.getElementById('namaFile').value.trim();
+    if (!namaFile) { alert('Isi Nama File dulu ya!'); document.getElementById('namaFile').focus(); return; }
+
+    if (file.size > 4 * 1024 * 1024) { alert('File terlalu besar! Maksimal 4MB.'); return; }
+
+    var ext = file.name.split('.').pop().toLowerCase();
+        var tipe = 'pdf';
+    if (ext === 'jpg' || ext === 'jpeg' || ext === 'png' || ext === 'heic' || ext === 'webp') tipe = 'foto';
+    if (ext === 'doc' || ext === 'docx' || ext === 'txt') tipe = 'doc';
+    if (ext === 'xls' || ext === 'xlsx' || ext === 'csv') tipe = 'excel';
+    if (ext === 'ppt' || ext === 'pptx') tipe = 'ppt';
+
+    var sekarang = new Date();
+    var bulanSimpan = sekarang.getFullYear() + '-' + String(sekarang.getMonth() + 1).padStart(2, '0');
+    var namaBulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][sekarang.getMonth()];
+    var tanggalTampil = namaBulan + ' ' + sekarang.getFullYear();
+
+    var btn = document.getElementById('btnUpload');
+    btn.disabled = true;
+    btn.textContent = 'Mengupload...';
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var isiFile = e.target.result;
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('dokumen') || '[]'); } catch(err) { list = []; }
+
+      list.push({
+        type: tipe,
+        nama: namaFile,
+        fileAsli: file.name,
+        kegiatan: namaFile,
+        tanggal: tanggalTampil,
+        bulan: bulanSimpan,
+        ukuran: (file.size / 1024).toFixed(1) + ' KB',
+        uploader: localStorage.getItem('nama') || 'Saya',
+        waktu: 'Baru saja',
+        catatan: document.getElementById('catatan').value.trim(),
+        data: isiFile
+      });
+
+      localStorage.setItem('dokumen', JSON.stringify(list));
+
+      var width = 0;
+      var interval = setInterval(function() {
+        width += 10;
+        document.getElementById('progressBar').style.width = width + '%';
+        if (width >= 100) {
+          clearInterval(interval);
+          document.getElementById('uploadStatus').textContent = 'Upload berhasil! Membuka Dokumen...';
+          setTimeout(function(){ window.location.href = '/dokumen.html'; }, 800);
+        }
+      }, 100);
+    };
+
+    reader.onerror = function() {
+      errorEl.textContent = 'Gagal membaca file. Coba lagi ya!';
+      btn.disabled = false;
+      btn.textContent = 'Upload';
+    };
+
+    reader.readAsDataURL(file);
+  }
+</script>
 </body>
 </html>

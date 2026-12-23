@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Beranda - SKM Manise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #EAEAEA; padding-bottom: 110px; }
+    .header { background: #0A2E62; color: white; padding: 24px 20px 30px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .header p { color: #B8C9E8; }
+    .header h1 { font-size: 28px; margin-top: 6px; }
+    .card { background: white; margin: 16px; border-radius: 18px; padding: 20px; }
+    .card h3 { color: #0A2E62; font-size: 22px; margin-bottom: 12px; }
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px; }
+    .menu a { background: white; border-radius: 16px; padding: 20px 10px; text-align: center; text-decoration: none; color: #0A2E62; font-weight: bold; font-size: 16px; }
+    .menu span { display: block; font-size: 32px; margin-bottom: 8px; }
+    .btn { display: block; background: #0AA344; color: white; text-align: center; padding: 14px; border-radius: 12px; font-weight: bold; text-decoration: none; margin-top: 12px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 12px 0 18px; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .nav a { text-align: center; text-decoration: none; color: #777; font-size: 13px; }
+    .nav a.active { color: #0A2E62; font-weight: bold; }
+    .nav span { display: block; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <p>Selamat Datang di SKM Manise</p>
+    <h1 id="namaBeranda">Halo, Sari!</h1>
+    <p>KPPN Ambon | Seksi MSKI</p>
+  </div>
+
+  <div class="menu">
+    <a href="/upload.html"><span>⬆️</span>Upload Dokumen</a>
+    <a href="/survei.html"><span>📝</span>Isi Survei</a>
+    <a href="/profil.html"><span>👤</span>Profil Saya</a>
+    <a href="/dokumen.html"><span>📄</span>Dokumen</a>
+  </div>
+
+  <div class="card">
+    <h3>Kegiatan Hari Ini</h3>
+    <p>• Briefing Pagi - Desember 2026</p>
+    <p>• Weekly Meeting - Sudah</p>
+    <a class="btn" href="/upload.html">Upload Sekarang →</a>
+  </div>
+
+  <div class="nav">
+    <a href="/beranda.html" class="active"><span>⌂</span>Beranda</a>
+    <a href="/upload.html"><span>⬆️</span>Upload</a>
+    <a href="/dokumen.html"><span>▤</span>Dokumen</a>
+    <a href="/profil.html"><span>👤</span>Profil</a>
+  </div>
+
+  <script>
+    const nama = localStorage.getItem('nama');
+    if (nama) document.getElementById('namaBeranda').textContent = 'Halo, ' + nama + '!';
+  </script>
+</body>
+</html>
